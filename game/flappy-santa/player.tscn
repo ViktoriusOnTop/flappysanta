@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://u333wsjow23y"]
+
+[ext_resource type="Script" uid="uid://dr6yu1vlp674v" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://dttluxqkamk7d" path="res://assets/flappysantav1.png" id="2_onrkg"]
+[ext_resource type="Texture2D" uid="uid://5gfu8y8wty7h" path="res://assets/pipesv1.png" id="3_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://cisb10jc3c2sc" path="res://assets/background.png" id="3_sweqy"]
+[ext_resource type="Script" uid="uid://b3ssxtpmcifda" path="res://pipes.gd" id="4_1jxqw"]
+[ext_resource type="Script" uid="uid://db63a6705d2w" path="res://background1.gd" id="4_2hs0m"]
+[ext_resource type="Script" uid="uid://dgpce3jq8hpwb" path="res://background2.gd" id="5_1jxqw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sh265"]
+size = Vector2(34, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1jxqw"]
+size = Vector2(48, 284)
+
+[node name="Node2D" type="Node2D" unique_id=1181595295]
+position = Vector2(0, 320)
+
+[node name="santa" type="CharacterBody2D" parent="." unique_id=1146356888]
+script = ExtResource("1_4flbx")
+
+[node name="Sprite2D" type="Sprite2D" parent="santa" unique_id=186230075]
+z_index = 1
+position = Vector2(0, -276)
+texture = ExtResource("2_onrkg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="santa" unique_id=2037057629]
+z_index = 1
+position = Vector2(1, -276)
+shape = SubResource("RectangleShape2D_sh265")
+
+[node name="Camera2D" type="Camera2D" parent="santa" unique_id=1858937110]
+limit_top = 0
+limit_right = 640
+limit_bottom = 0
+
+[node name="pipes" type="Sprite2D" parent="." unique_id=334934723]
+z_index = 1
+position = Vector2(340, -320)
+texture = ExtResource("3_2hs0m")
+script = ExtResource("4_1jxqw")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="pipes" unique_id=421925622]
+
+[node name="top_collision" type="CollisionShape2D" parent="pipes/StaticBody2D" unique_id=543286570]
+position = Vector2(0, -179)
+shape = SubResource("RectangleShape2D_1jxqw")
+
+[node name="bottom_collision" type="CollisionShape2D" parent="pipes/StaticBody2D" unique_id=966944675]
+position = Vector2(0, 180)
+shape = SubResource("RectangleShape2D_1jxqw")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=302210472]
+z_index = -1
+position = Vector2(0, -320)
+scale = Vector2(1, 1.0093459)
+texture = ExtResource("3_sweqy")
+script = ExtResource("4_2hs0m")
+
+[node name="Background2" type="Sprite2D" parent="." unique_id=704846206]
+z_index = -1
+position = Vector2(576, -320)
+scale = Vector2(1, 1.0093459)
+texture = ExtResource("3_sweqy")
+script = ExtResource("5_1jxqw")
